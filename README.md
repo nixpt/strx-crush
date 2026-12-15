@@ -54,3 +54,7 @@ let ls = lines("a\r\nb\n")        // ["a", "b"]
 Unit cases include multi-byte round trips (`héllo`, a 4-byte emoji), byte
 offsets, a UTF-8 split that the byte-indexed version cannot do, line endings;
 plus the zero-capability check and `crush-pkg check`.
+
+## License
+
+MIT OR Apache-2.0, at your option. See LICENSE-MIT and LICENSE-APACHE.
