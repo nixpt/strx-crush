@@ -1,14 +1,15 @@
 // strx.crush -- UTF-8-safe string primitives.
 //
-// In Crush, len(s) counts BYTES while s[i] / str.char_at count CHARS, and
-// str.substring is BYTE-indexed (it panics inside a multi-byte character,
-// crush-ast#632). Mixing the two spaces is the classic Crush bug, so every
-// conversion here goes through one place:
+// Up to crush 0.14, len(s) counts BYTES while s[i] / str.char_at count CHARS,
+// and str.substring is BYTE-indexed (it panics inside a multi-byte character).
+// From crush-ast#632 on, len and every str capability count CHARS. Code that
+// must run on both goes through one place:
 //
 //   chars_of(s)            the characters, as an array
 //   text_of(cs)            the array back to a string
 //   char_len(s)            number of characters (not bytes)
-//   byte_offset(s, k)      byte offset of char index k (clamped to the end)
+//   byte_offset(s, k)      the len/str.substring index of char index k (clamped
+//                          to len(s)): bytes before #632, k itself after
 //   substring_chars(s,a,b) substring by CHAR indices, never panics
 //   split_top_level(s,sep) split on sep outside quotes and [ { ( nesting
 //   lines(s)              split on "\n", drop a trailing empty part, strip "\r"

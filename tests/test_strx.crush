@@ -16,12 +16,15 @@ fn main() {
     eq(char_len("héllo"), 5, "char_len counts chars, not bytes")
     eq(char_len("🦀x"), 2, "char_len with an emoji")
 
-    // byte_offset: h=1, é=2, l=1 ...
-    eq(byte_offset("héllo", 0), 0, "byte offset 0")
-    eq(byte_offset("héllo", 1), 1, "byte offset after h")
-    eq(byte_offset("héllo", 2), 3, "byte offset after é (2 bytes)")
-    eq(byte_offset("héllo", 5), 6, "byte offset at the end")
-    eq(byte_offset("héllo", 99), 6, "byte offset clamps")
+    // byte_offset is in the index space of len and str.substring: bytes up to
+    // crush 0.14, chars from crush-ast#632 on. Check what holds in both.
+    let s = "héllo"
+    eq(byte_offset(s, 0), 0, "byte offset 0")
+    eq(byte_offset(s, 1), 1, "byte offset after h")
+    eq(byte_offset(s, 5), len(s), "byte offset at the end is len(s)")
+    eq(byte_offset(s, 99), len(s), "byte offset clamps to len(s)")
+    eq(str.substring(s, byte_offset(s, 1), byte_offset(s, 2)), "é", "offsets slice é whole")
+    eq(str.substring(s, byte_offset(s, 2), byte_offset(s, 5)), "llo", "offsets slice the rest")
 
     // char-indexed substring is safe where str.substring would panic
     eq(substring_chars("héllo", 1, 3), "él", "substring by chars")
