@@ -1,6 +1,6 @@
 [capsule]
 name = "strx"
-version = "0.1.0"
+version = "0.1.1"
 description = "UTF-8-safe string primitives for Crush (zero capabilities): char/byte bridge, char-indexed substring, quote/bracket-aware splitting, line splitting."
 entry = "src/strx.crush"
 language = "crush"
